@@ -1,0 +1,65 @@
+package locator;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+
+public class ByXPaths {
+	public static void main(String[] args) throws InterruptedException {
+//		WebDriver driver=new ChromeDriver();
+		
+//		// 4.XPATH BY STARTS WITH()
+//		//EG 1
+//		driver.get("https://demowebshop.tricentis.com/");
+//		Thread.sleep(2000);
+//		driver.findElement(By.xpath("//a[starts-with(text(),'Digital downloads')]")).click();
+//		//EG2
+//		driver.get("https://www.ebay.com/");
+//		Thread.sleep(2000);
+//		driver.findElement(By.xpath("//span[starts-with(text(),'Toys')]")).click();
+//		
+//		
+//		// 5.XPATH BY ENDS WITH()
+//		//THIS EXECUTION IS NOT NEEDED BCZ MOSTLY THEY WONT US THIS
+//		
+//		
+//		//6.XPATH BY MULTIPLE ATTRIBUTE()
+//		driver.get("https://www.ebay.com/");
+//		Thread.sleep(2000);
+//		driver.findElement(By.xpath("//a[@href=\"https://www.ebay.com/b/Clothing-Shoes-Accessories/11450/bn_1852545\" and @class=\"vl-flyout-nav__link-container\"]")).click();
+//		
+//		//7.XPATH BY SURROUNDINGS()
+//		driver.get("https://demowebshop.tricentis.com/");
+//		Thread.sleep(2000);
+//		driver.findElement(By.xpath("//a[.='Build your own computer']/../..//input")).click();
+//		
+//
+//		driver.get("https://demoapps.qspiders.com/ui/duplicate?sublist=0&scenario=1");
+//		Thread.sleep(2000);
+//		driver.findElement(By.xpath("//label[.='Samsung']/..//input[@type='checkbox']")).click();
+//		Thread.sleep(2000);
+//		driver.findElement(By.xpath("//label[.=' RedMi ']/..//input[@type='checkbox']")).click();
+		
+		//8.XPATH BY AXES()
+//		driver.get("https://www.makemytrip.com/flights/?cmp=SEM|M|DF|B|Brand|B_M_Makemytrip_Search_Exact|Brand_Top_5_Exact|Expanded|&ef_id=:G:s");
+//		Thread.sleep(2000);
+//		driver.findElement(By.xpath("//p[.='For Your Dream Europe Trip: Get Up to 40%OFF*']/parent::div/parent::div/parent::div/child::div[@class=\"sliderFoot\"]/child::div/child::a")).click();
+	
+						
+	
+//		WebDriver driver=new FirefoxDriver();
+//		driver.get("https://www.makemytrip.com/");	
+//		Thread.sleep(4000);
+//		driver.findElement(By.xpath("//span[@class='commonModal__close']")).click();
+//		Thread.sleep(3000);
+//	    driver.findElement(By.xpath("//img[@src='https://jsak.mmtcdn.com/pwa/platform-myra-ui/static/sub_icons/close-icon.png']")).click();
+//	    Thread.sleep(4000);
+//	    driver.findElement(By.xpath("//div[@class='minContainer']")).click();
+//	    Thread.sleep(4000);
+//		driver.findElement(By.xpath("//p[.='For Your Dream Europe Trip: Get Up to 40%OFF*']/parent::div/parent::div/parent::div/child::div[@class=\"sliderFoot\"]/child::div/child::a")).click();
+//	
+//			
+	}		
+	
+}

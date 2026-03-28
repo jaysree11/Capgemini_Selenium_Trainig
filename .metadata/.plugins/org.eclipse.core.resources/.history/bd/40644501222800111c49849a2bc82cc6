@@ -1,0 +1,108 @@
+package com.orangehrm.seleniumuiframeframework.object_repository;
+
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.WebDriver;
+
+
+//
+//public class DashBoard {
+//	@FindBy(linkText="PIM")
+//	private WebElement pimLink;
+//	
+//	@FindBy(css="[class='oxd-userdropdown']")
+//	private WebElement logOutDropdown;
+//
+//	public WebElement getPimLink() {
+//		return pimLink;
+//	}
+//
+//	public void setPimLink(WebElement pimLink) {
+//		this.pimLink = pimLink;
+//	}
+//
+//	public WebElement getLogOutDropdown() {
+//		return logOutDropdown;
+//	}
+//
+//	public void setLogOutDropdown(WebElement logOutDropdown) {
+//		this.logOutDropdown = logOutDropdown;
+//	}
+//
+//}
+
+
+
+//
+//public class DashBoard {
+//	WebDriver driver;
+//	public  DashBoard(WebDriver driver) {
+//		
+//		PageFactory.initElements(driver, this);
+//		
+//	}
+//	@FindBy(linkText="PIM")
+//	private WebElement pimLink;
+//	
+//	@FindBy(css="[class='oxd-userdropdown-tab']")
+//	private WebElement logoutDropDown;
+//
+//	public WebElement getPimLink() {
+//		return pimLink;
+//	}
+//
+//	public void ClickPimLink() {
+//		getPimLink().click();
+//	}
+//
+//	public WebElement getLogoutDropDown() {
+//		return logoutDropDown;
+//	}
+//
+//	public void clickLogoutDropDown() {
+//		getLogoutDropDown().click();
+//	}
+//	
+//	//logout logic
+//
+//}
+
+
+
+
+public class DashBoard {
+
+	WebDriver driver;
+
+	public DashBoard(WebDriver driver) {
+		this.driver = driver; // ✅ important
+		PageFactory.initElements(driver, this);
+	}
+
+	@FindBy(linkText="Recruitment")
+	private WebElement recruitmentLink;
+
+	public void clickRecruitmentLink() {
+		recruitmentLink.click();
+	}
+
+	@FindBy(css="[class='oxd-userdropdown-tab']")
+	private WebElement logoutDropDown;
+
+	public void clickLogoutDropDown() {
+		logoutDropDown.click();
+	}
+
+	@FindBy(linkText="Logout")
+	private WebElement logout;
+
+	public void clickLogout() {
+		logout.click();
+	}
+
+	public void logOutClick() {
+		clickLogoutDropDown();
+		clickLogout();
+	}
+}

@@ -1,0 +1,26 @@
+package Demo;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+import org.testng.annotations.Test;
+
+public class ReadingDataFromCsvFile {
+	@Test
+	public void readCsvData() throws IOException{
+		String line="";	
+		BufferedReader br=new BufferedReader(new FileReader("C:\\Users\\guruy\\eclipse-workspace\\SeleniumUIFramework.OrangeHRM\\src\\test\\resources\\OrangeHRM_Common_Data\\sample.csv"));
+		while((line=br.readLine())!=null) {
+			String data[]=line.split(",");
+			String key=data[0];//key
+			String val=data[1];//value
+			System.out.print(key);
+			System.out.println(" "+val);
+			
+			
+			
+			
+		}	
+	}
+}

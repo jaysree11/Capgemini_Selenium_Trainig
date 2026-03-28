@@ -1,0 +1,48 @@
+package Demo;
+
+import java.io.File;
+import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.io.FileHandler;
+import org.testng.annotations.Test;
+
+import com.orangehrm.seleniumuiframeframework.object_repository.DashBoard;
+import com.orangehrm.seleniumuiframeframework.object_repository.LogIn;
+import com.orangehrm.seleniumuiframework.generic_utility.WebDriverUtility;
+
+public class CaptureScreenshot {
+	@Test
+	public void screenShot() throws IOException, InterruptedException {
+		WebDriver driver=new ChromeDriver();
+		WebDriverUtility wu=new WebDriverUtility(driver);
+		LogIn lp= new LogIn(driver);
+		DashBoard dsp=new DashBoard(driver);
+		wu.configMaximizedBrowser();
+		wu.waitForElementsToLoad(20);
+		wu.navigateToApplication("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
+		lp.login("Admin", "admin123");
+		Thread.sleep(3000);
+		//Capture the screenshot of Home page 
+		//String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+		String timestamp = new SimpleDateFormat("yyyy-MM-dd[hh-mm-ss]").format(new Date());
+		TakesScreenshot ts=(TakesScreenshot)driver;
+		File temp=ts.getScreenshotAs(OutputType.FILE);
+		File perm=new File("./Reports/dashboard"+timestamp+".png");
+		FileHandler.copy(temp,perm);
+		//Capture the screen
+		WebElement recruitmentLink=dsp.getrecruitment(); 
+		File tempsrc=recruitmentLink.getScreenshotAs(OutputType.FILE);
+		File permTrg=new File("./Reports/recruitment"+timestamp+".png");
+		FileHandler.copy(tempsrc, permTrg);
+		
+		
+	}
+
+}

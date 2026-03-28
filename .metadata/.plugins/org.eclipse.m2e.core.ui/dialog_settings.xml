@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="MavenProjectWizardLocationPage">
+		<list key="location">
+			<item value="C:\Users\jayas\OneDrive\Desktop\jayasree\training\selenium\SeleniumUIFramework.OrangeHRM"/>
+			<item value="C:\Users\jayas\OneDrive\Desktop\jayasree\training\selenium\SeleniumTestNG"/>
+			<item value="C:\Users\jayas\OneDrive\Desktop\jayasree\training\selenium\SeleniumTestNG\src\test\java\Practice\TestPractice.java"/>
+			<item value="C:\Users\jayas\OneDrive\Desktop\jayasree\training\selenium\SeleniumJavaScriptExecutor\src\test\java\WindowScrolling\ActionHiddenElement.java"/>
+			<item value="C:\Users\jayas\OneDrive\Desktop\jayasree\training\selenium\SeleniumSynchronization\src\test\java\SeleniumWait\HandlingPopupsUsingExplicitWait.java"/>
+			<item value="C:\Users\jayas\OneDrive\Desktop\jayasree\training\selenium\SeleniumPopUps"/>
+			<item value="C:\Users\jayas\OneDrive\Desktop\jayasree\training\selenium\selenium\src\test\java\locator\Practice.java"/>
+			<item value="C:\Users\jayas\OneDrive\Desktop\jayasree\training\selenium\SeleniumWebElement\src\main\java\WebDriverinterrogationapiMethods"/>
+			<item value="C:\Users\jayas\OneDrive\Desktop\jayasree\training\selenium\selenium"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardArchetypePage">
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="Maven2ProjectWizardArchifactPage">
+		<list key="package">
+		</list>
+		<list key="groupId">
+		</list>
+		<list key="artifactId">
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+		<list key="version">
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardArtifactPage">
+		<list key="groupId">
+			<item value="com.panimalar.training"/>
+			<item value="com.panimalartraining.seleniumuiframework"/>
+			<item value="com.panimalar.taining"/>
+			<item value="pom.panimalar.training"/>
+			<item value="com.testyantra.training"/>
+		</list>
+		<list key="name">
+		</list>
+		<list key="artifactId">
+			<item value="SeleniumGrid"/>
+			<item value="SeleniumHardCoding"/>
+			<item value="SeleniumUIFramework.OrangeHRM"/>
+			<item value="SeleniumTestNG"/>
+			<item value="SeleniumJavaScriptExecutor"/>
+			<item value="WindowScrolling"/>
+			<item value="SeleniumSynchronization"/>
+			<item value="SeleniumPopUps"/>
+			<item value="SeleniumSelectClass"/>
+			<item value="WebDriverinterrogationApiMethods"/>
+			<item value="SeleniumWebElement"/>
+			<item value="SeleniumNavigationAPI"/>
+			<item value="selenium training"/>
+			<item value="selenium"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+		<list key="version">
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.pom.overview">
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+</section>

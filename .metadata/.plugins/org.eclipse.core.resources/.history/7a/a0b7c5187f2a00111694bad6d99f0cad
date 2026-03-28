@@ -1,0 +1,18 @@
+package RelativeLocator;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class ExecutingRelativeLocator {
+	public static void main(String[] args) throws InterruptedException {
+		WebDriver driver=new ChromeDriver();
+		driver.get("https://demo.automationtesting.in/Register.html");
+	
+		Thread.sleep(2000);
+		WebElement firstNameTF = driver.findElement(By. CssSelector("[placeholder='"
+	    firstNameTF.sendKeys("sree" );
+		WebElement lastNameTF - driver.findElement(RelativeLocator, with(By.tagName( "input");
+		lastNameTF.sendKeys("jaya" );
+		driver. findElement(RelativeLocator.with(By.CssSeLector("[ng-model= 'Adress' ]")) belcw
+}}

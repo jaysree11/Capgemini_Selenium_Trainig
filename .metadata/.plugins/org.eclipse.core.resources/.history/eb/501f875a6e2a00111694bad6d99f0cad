@@ -1,0 +1,26 @@
+package WebDrivermethods;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class LeraningGetMethod {
+	public static void main(String[] args) {
+		
+		//Launching the browser
+		WebDriver driver=new ChromeDriver();
+		
+		//Navigating to youtube
+		//driver.get("https://www.youtube.com/");
+		driver.get("https://www.amazon.in/");
+		
+		
+		//Fetching the title of the webpage	
+		String title=driver.getTitle();
+		System.out.println(title);
+		System.out.println(driver.getTitle());
+		
+		
+		
+}
+
+}

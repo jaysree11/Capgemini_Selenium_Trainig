@@ -1,0 +1,5 @@
+package com.orangehrm.seleniumuiframeframework.object_repository;
+
+public class TerminationPage {
+
+}

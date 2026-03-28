@@ -1,0 +1,5 @@
+package com.orangehrm.seleniumuiframework.my_info;
+
+public class MyInfoTest {
+
+}

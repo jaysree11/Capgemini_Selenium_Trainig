@@ -1,0 +1,106 @@
+package com.orangehrm.seleniumuiframeframework.object_repository;
+
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.WebDriver;
+public class DashBoard {
+
+	WebDriver driver;
+
+	public DashBoard(WebDriver driver) {
+		this.driver = driver; // ✅ important
+		PageFactory.initElements(driver, this);
+	}
+	public WebElement getrecruitment() {
+			return recruitmentLink;
+	}
+	@FindBy(linkText="Recruitment")
+	private WebElement recruitmentLink;
+
+	public void clickRecruitmentLink() {
+		recruitmentLink.click();
+//		return logout;
+	}
+
+	@FindBy(css="[class='oxd-userdropdown-tab']")
+	private WebElement logoutDropDown;
+
+	public void clickLogoutDropDown() {
+		logoutDropDown.click();
+	}
+
+	@FindBy(linkText="Logout")
+	private WebElement logout;
+
+	public void clickLogout() {
+		logout.click();
+	}
+
+	public void logOutClick() {
+		clickLogoutDropDown();
+		clickLogout();
+	}
+}
+//public class DashBoard {
+//	WebDriver driver;
+//	public  DashBoard(WebDriver driver) {
+//		
+//		PageFactory.initElements(driver, this);
+//		
+//	}
+//	@FindBy(linkText="Recruitment")
+//	private WebElement recruitmentLink;
+//	
+//	public WebElement getrecruitment() {
+//		return recruitmentLink;
+//	}
+//	public void setRecruit() {
+//		getrecruitment().click();
+//	}
+//
+//	public void clickRecruitmentLink() {
+//		recruitmentLink.click();
+//	}
+//	@FindBy(css="[class='oxd-userdropdown-tab']")
+//	private WebElement logoutDropDown;
+//	
+//	@FindBy(linkText="PIM")
+//	private WebElement pimLink;
+//	
+//	
+//
+//	public WebElement getPimLink() {
+//		return pimLink;
+//	}
+//
+//	public void ClickPimLink() {
+//		getPimLink().click();
+//	}
+//
+//	public WebElement getLogoutDropDown() {
+//		return logoutDropDown;
+//	}
+//	public void setLogoutDropDown() {
+//		getLogoutDropDown().click();
+//	}
+//
+//	public void clickLogoutDropDown() {
+//		getLogoutDropDown().click();
+//	}
+//	
+//	@FindBy(linkText="Logout")
+//	WebElement logout;
+//	public WebElement getLogout() {
+//		return logout;
+//	}
+//
+//	public void setLogout() {
+//		getLogout().click();
+//	}
+//	public void logOutClick() {
+//		setLogoutDropDown();
+//		setLogout();
+//	}
+//
+//}

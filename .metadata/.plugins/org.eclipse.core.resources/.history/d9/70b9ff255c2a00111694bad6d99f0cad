@@ -1,0 +1,117 @@
+package com.orangehrm.seleniumuiframeframework.object_repository;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+public class LogIn {
+	WebDriver driver;
+
+	public LogIn(WebDriver driver) {
+	    this.driver = driver;
+	    PageFactory.initElements(driver, this);
+	}
+	
+	//UserName TextField
+	@FindBy(name="username")
+	private WebElement userName;
+	
+	//password TextField
+	@FindBy(name="password")
+	private WebElement passWord;
+
+	@FindBy(css="[type='submit']")
+	private WebElement loginBtn;
+
+	@FindBy(xpath="//p[.='Forgot your password? ']")
+	private WebElement forgotPwd;
+
+	@FindBy(xpath="//a[@href='https://www.linkedin.com/company/orangehrm/mycompany/']")
+	private WebElement linkedInLink;
+
+	@FindBy(xpath="//a[@href='https://www.facebook.com/OrangeHRM/']")
+	private WebElement faceBookLink;
+
+	@FindBy(xpath="//a[@href='https://twitter.com/orangehrm?lang=en']")
+	private WebElement twitterLink;
+	
+	//navigate to YouTube Link
+	@FindBy(xpath="//a[@href='https://www.youtube.com/c/OrangeHRMInc']")
+	private WebElement youtubeLink;
+
+	public WebElement getUserName() {
+		return userName;
+	}
+
+	public void setUserName(String validUserName) {
+		getUserName().sendKeys(validUserName);
+	}
+
+	public WebElement getPassword() {
+		return passWord;
+	}
+
+	public void setPassword(String validPassword) {
+		getPassword().sendKeys(validPassword);
+	}
+
+	public WebElement getLoginBtn() {
+		return loginBtn;
+	}
+
+	public void clickLoginBtn() {
+		getLoginBtn().click();
+	}
+
+	public WebElement getForgotpwd() {
+		return forgotPwd;
+	}
+
+	public void ClickForgotpwd() {
+		getForgotpwd().click();
+	}
+
+	public WebElement getLinkdinLink() {
+		return linkedInLink;
+	}
+
+	public void clickLinkdinLink() {
+		getLinkdinLink().click();
+	}
+
+	public WebElement getFacebookLink() {
+		return faceBookLink;
+	}
+
+	public void ClickFacebookLink() {
+		getFacebookLink().click();
+	}
+
+	public WebElement getTwitterLink() {
+		return twitterLink;
+	}
+
+	public void ClickTwitterLink() {
+		getTwitterLink().click();
+	}
+
+	public WebElement getYoutubeLink() {
+		return youtubeLink;
+	}
+
+	public void ClickYoutubeLink() {
+		getYoutubeLink().click();
+	}
+	
+	
+	//business logic
+	//login
+	public void login(String validUserName,String ValidPassword) {
+		setUserName(validUserName);
+		setPassword(ValidPassword);
+		clickLoginBtn();
+	}
+	
+	
+
+}

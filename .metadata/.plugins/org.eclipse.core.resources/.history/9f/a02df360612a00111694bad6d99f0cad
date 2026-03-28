@@ -1,0 +1,60 @@
+package com.orangehrm.seleniumuiframeframework.object_repository;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+public class AddVacancyPage {
+
+	WebDriver driver;
+
+	public AddVacancyPage(WebDriver driver) {
+		this.driver = driver;
+		PageFactory.initElements(driver, this);
+	}
+
+	@FindBy(xpath="//label[.='Vacancy Name']/../..//input")
+	private WebElement vacancyNameTextField;
+
+	@FindBy(xpath="//label[.='Job Title']/../..//i")
+	private WebElement jobTitle;
+
+	@FindBy(css="[placeholder='Type description here']")
+	private WebElement descriptionTextField;
+
+	@FindBy(xpath="//label[.='Hiring Manager']/../..//input")
+	private WebElement hiringManagerTextField;
+
+	@FindBy(xpath="//label[.='Number of Positions']/../..//input")
+	private WebElement numberOfPositions;
+
+	@FindBy(css="[type='submit']")
+	private WebElement saveBtn;
+
+	// Business methods
+
+	public void setVacancyNameTextField(String name) {
+		vacancyNameTextField.sendKeys(name);
+	}
+
+	public WebElement getJobTitle() {
+		return jobTitle;
+	}
+
+	public void setDescriptionTextField(String desc) {
+		descriptionTextField.sendKeys(desc);
+	}
+
+	public WebElement getHiringManagerTextField() {
+		return hiringManagerTextField;
+	}
+
+	public void setNumberOfPositionsTextField(String num) {
+		numberOfPositions.sendKeys(num);
+	}
+
+	public void clickSaveBtn() {
+		saveBtn.click();
+	}
+}

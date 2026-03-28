@@ -1,0 +1,24 @@
+package com.demo.seleniumgrid.Launching_browser;
+
+import java.net.MalformedURLException;
+import java.net.URL;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.remote.RemoteWebDriver;
+
+public class LaunchingFireFox {
+    public static void main(String[] args) throws MalformedURLException, InterruptedException {
+        FirefoxOptions option = new FirefoxOptions();
+        // Set window size instead of --start-maximized
+        option.addArguments("--width=1920", "--height=1080");
+
+        WebDriver driver = new RemoteWebDriver(new URL("http://localhost:4444/wd/hub"), option);
+
+        // navigate to an application
+        driver.get("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
+        Thread.sleep(4000);
+
+        driver.quit();
+    }
+}

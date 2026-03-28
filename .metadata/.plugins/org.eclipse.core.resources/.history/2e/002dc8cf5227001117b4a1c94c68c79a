@@ -1,0 +1,124 @@
+package com.orangehrm.seleniumuiframework.Recruitment;
+
+import java.time.Duration;
+
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.interactions.Actions;
+import org.testng.annotations.Test;
+
+import com.orangehrm.seleniumuiframeframework.object_repository.AddVacancyPage;
+import com.orangehrm.seleniumuiframeframework.object_repository.DashBoard;
+import com.orangehrm.seleniumuiframeframework.object_repository.RecruitmentPage;
+import com.orangehrm.seleniumuiframeframework.object_repository.VacanciesPage;
+import com.orangehrm.seleniumuiframework.generic_utility.BaseClass;
+
+public class CreateVacancyTest extends BaseClass {
+	
+	@Test
+	public void addVacancy() {
+
+		DashBoard dsp = new DashBoard(driver);
+		RecruitmentPage rp = new RecruitmentPage(driver);
+		VacanciesPage vp = new VacanciesPage(driver);
+		AddVacancyPage avp = new AddVacancyPage(driver);
+
+		Actions act = new Actions(driver);
+
+		// Step 1: Click Recruitment
+		dsp.clickRecruitmentLink();
+
+		// Step 2: Click Vacancies
+		rp.clickVacancies();
+
+		// Step 3: Click Add
+		vp.clickAddBtn();
+
+		// Step 4: Enter Vacancy Name
+		avp.setVacancyNameTextField("Automation Tester");
+
+		// Step 5: Select Job Title
+		act.click(avp.getJobTitle())
+		   .pause(Duration.ofSeconds(2))
+		   .sendKeys(Keys.ARROW_DOWN)
+		   .sendKeys(Keys.ENTER)
+		   .perform();
+
+		// Step 6: Description
+		avp.setDescriptionTextField("Automation testing job");
+
+		// Step 7: Hiring Manager
+		act.sendKeys(avp.getHiringManagerTextField(), "t")
+		   .pause(Duration.ofSeconds(3))
+		   .sendKeys(Keys.ARROW_DOWN)
+		   .sendKeys(Keys.ENTER)
+		   .perform();
+
+		// Step 8: Number of Positions
+		avp.setNumberOfPositionsTextField("5");
+
+		// Step 9: Save
+		avp.clickSaveBtn();
+	}
+	
+}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		//driver.get("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
+		//login
+//		driver.findElement(By.name("username")).sendKeys("Admin");
+//		driver.findElement(By.name("password")).sendKeys("admin123");
+//		driver.findElement(By.cssSelector("[type='submit']")).click();
+		//Dashboard
+//		driver.findElement(By.linkText("Recruitment")).click();
+//		//recruitment 
+//		driver.findElement(By.linkText("Vacancies")).click();
+//		//vacancies
+//		driver.findElement(By.xpath("//a[text()='Vacancies']")).click();
+//		//add
+//		driver.findElement(By.cssSelector("[class='oxd-button oxd-button--medium oxd-button--secondary']")).click();
+//		driver.findElement(By.xpath("//label[.='Vacancy Name']/../..//input")).sendKeys("Automation Tester");
+//		WebElement dropdown = driver.findElement(By.xpath("//label[.='Job Title']/../..//i"));
+
+//		Actions act = new Actions(driver);
+//		act.click(dropdown).pause(3000).keyDown(Keys.DOWN).keyDown(Keys.DOWN).keyDown(Keys.ENTER).perform();
+//
+//		// Description
+//		driver.findElement(By.cssSelector("[placeholder='Type description here']")).sendKeys("Automation Testing Vacancy");
+//
+//		// Hiring Manager
+////		WebElement hiringManagerTf = driver.findElement(By.xpath("//label[.='Hiring Manager']/../..//input"));
+////		act.sendKeys(hiringManagerTf,"t").pause(Duration.ofSeconds(4)).keyDown(Keys.DOWN).keyDown(Keys.ENTER);
+//		WebElement hiringManagerTf = driver.findElement(By.xpath("//label[.='Hiring Manager']/../..//input"));
+//
+//	    act.sendKeys(hiringManagerTf, "t")
+//	       .pause(Duration.ofSeconds(3))
+//	       .sendKeys(Keys.ARROW_DOWN)
+//	       .sendKeys(Keys.ENTER)
+//	       .perform();
+//
+//		// Number of Positions
+//		driver.findElement(By.xpath("//label[.='Number of Positions']/../..//input")).sendKeys("12");
+//
+//		// Save
+//		driver.findElement(By.cssSelector("[type='submit']")).click();
+	
+		
+//		driver.findElement(By.cssSelector("['placeholder=Type description here']")).sendKeys("");
+//		WebElement hiringManagerTf=driver.findElement(By.cssSelector("['placeholder=Type for hints...']")).sendKeys("");

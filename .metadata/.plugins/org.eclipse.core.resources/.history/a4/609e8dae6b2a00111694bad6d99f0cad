@@ -1,0 +1,120 @@
+package locator;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class ByXPath {
+	public static void main(String[] args) throws InterruptedException {
+
+        WebDriver driver = new ChromeDriver();
+        // 1.XPATH BY ATTRIBUTE
+       
+        //flipcart
+        driver.get("https://www.flipkart.com/");
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//span[@class='b3wTlE']")).click();
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//a[@href='/aw-trend-base-at-store?param=987541&ctx=eyJjYXJkQ29udGV4dCI6eyJhdHRyaWJ1dGVzIjp7InRpdGxlIjp7Im11bHRpVmFsdWVkQXR0cmlidXRlIjp7ImtleSI6InRpdGxlIiwiaW5mZXJlbmNlVHlwZSI6IlRJVExFIiwidmFsdWVzIjpbIkZhc2hpb24iXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19fX19']")).click();
+        
+        //qspider demo app
+        driver.get("https://demoapps.qspiders.com/ui/login1.0?sublist=0&scenario=1");
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//input[@placeholder=\"Username:\"]")).sendKeys("admin");
+        driver.findElement(By.xpath("//input[@placeholder=\"Password\"]")).sendKeys("admin123");
+        driver.findElement(By.xpath("//input[@type=\"checkbox\"]")).click();
+        driver.findElement(By.xpath("//span[@class='b3wTlE']")).click();   // Flipkart close button
+        driver.findElement(By.xpath("//a[@href='/cart']")).click();   // Shopping cart
+       
+        //2.XPATH BY TEXT
+        driver.get("https://demoapps.qspiders.com/ui/login1.0?sublist=0&scenario=1");
+       Thread.sleep(2000);
+        driver.findElement(By.xpath("//section[.='X Path']")).click();
+        Thread.sleep(1000);
+       driver.findElement(By.xpath("//section[.='Login 3.0']")).click();
+       driver.findElement(By.xpath("//button[text()='Login']")).click();
+       driver.findElement(By.xpath("//a[text()='Shopping cart']")).click();
+       driver.findElement(By.xpath("//button[text()='Register']")).click();
+       driver.findElement(By.xpath("//a[text()='Home']")).click();
+       driver.findElement(By.xpath("//section[text()='Login 3.0']")).click();
+        
+        //3.XPATH BY CONTAINS
+        driver.get("https://demowebshop.tricentis.com/");
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//a[contains(text(),'Shopping cart')]")).click();
+        driver.findElement(By.xpath("//a[contains(text(),'Shopping')]")).click();
+        driver.findElement(By.xpath("//input[contains(@placeholder,'User')]")).sendKeys("admin");
+        driver.findElement(By.xpath("//input[contains(@placeholder,'Pass')]")).sendKeys("admin123");
+        driver.findElement(By.xpath("//button[contains(text(),'Log')]")).click();
+        driver.findElement(By.xpath("//a[contains(@href,'cart')]")).click();
+       
+}
+}  
+
+
+
+///*package locator;
+//
+//import org.openqa.selenium.By;
+//import org.openqa.selenium.WebDriver;
+//import org.openqa.selenium.chrome.ChromeDriver;
+//
+//public class ByXPath {
+//
+//    public static void main(String[] args) throws InterruptedException {
+//
+//        WebDriver driver = new ChromeDriver();
+//
+//        // ==============================
+//        //  XPATH BY ATTRIBUTE
+//        // Site: QSpiders Demo App
+//        // ==============================
+//        driver.get("https://demoapps.qspiders.com/ui/login1.0?sublist=0&scenario=1");
+//        Thread.sleep(2000);
+//
+//        driver.findElement(By.xpath("//input[@placeholder='Username:']")).sendKeys("admin");
+//        Thread.sleep(2000);
+//        driver.findElement(By.xpath("//input[@placeholder='Password']")).sendKeys("admin123");
+//        
+//        driver.findElement(By.xpath("//input[@type='checkbox']")).click();
+//     
+//        driver.findElement(By.xpath("//button[@type='submit']")).click();
+//      
+//        driver.findElement(By.xpath("//a[@href='/']")).click();
+//        
+//
+//
+//        // ==============================
+//        //  XPATH BY TEXT()
+//        // Site: Demo Web Shop
+//        // ==============================
+//        driver.get("https://demowebshop.tricentis.com/");
+//        Thread.sleep(2000);
+//
+//        driver.findElement(By.xpath("//a[text()='Register']")).click();
+//        driver.findElement(By.xpath("//a[text()='Log in']")).click();
+//        driver.findElement(By.xpath("//a[text()='Shopping cart']")).click();
+//        driver.findElement(By.xpath("//a[text()='Wishlist']")).click();
+//        driver.findElement(By.xpath("//a[text()='Home']")).click();
+//
+//
+//
+//        // ==============================
+//        // XPATH BY CONTAINS()
+//        // Site: Demo Web Shop
+//        // ==============================
+//        driver.get("https://demowebshop.tricentis.com/");
+//        Thread.sleep(2000);
+//
+//        driver.findElement(By.xpath("//a[contains(text(),'Shopping')]")).click();
+//        driver.findElement(By.xpath("//input[contains(@id,'small-search')]")).sendKeys("Laptop");
+//        driver.findElement(By.xpath("//input[contains(@value,'Search')]")).click();
+//        driver.findElement(By.xpath("//a[contains(@href,'cart')]")).click();
+//        driver.findElement(By.xpath("//a[contains(text(),'Register')]")).click();
+//
+//        Thread.sleep(2000);
+//        
+//        
+//        /*
+//    }
+//}

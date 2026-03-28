@@ -1,0 +1,129 @@
+package com.orangehrm.seleniumuiframework.generic_utility;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.time.Duration;
+import java.util.Properties;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.testng.Reporter;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.AfterSuite;
+import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Parameters;
+
+import com.orangehrm.seleniumuiframeframework.object_repository.DashBoard;
+import com.orangehrm.seleniumuiframeframework.object_repository.LogIn;
+
+public class BaseClass{
+	public WebDriver driver;
+	FileInputStream fis;
+	Properties prop;
+	FileUtility fiu=new FileUtility();
+	public WebDriverUtility wdu;
+	LogIn lp;
+	public DashBoard dsp;
+	private String Browser;
+		
+
+	@BeforeSuite
+	public void configBeforesuite() {
+		Reporter.log("Executing BeforeSuite", true);
+	}
+
+	@BeforeTest
+	public void configBeforeTest() {
+		Reporter.log("Executing BeforeTest", true);
+	}
+	//@Parameters("BROWSER")
+
+	@BeforeClass(groups= {"Regression","Smoke"})
+	public void configBeforeclass() throws IOException {
+		
+		Reporter.log("Executing BeforeClass--",true);
+//		fis=new FileInputStream("./src/test/resources/OrangeHRM_Common_Data/commondata.properties");
+//	    prop=new Properties();
+//		prop.load(fis);
+		
+		Browser=fiu.getPropertyKeyValue("browser");
+		if(Browser.contains("chrome")) {
+			driver=new ChromeDriver();
+		}
+		else if(Browser.contains("firefox")) {
+			driver=new FirefoxDriver();
+		}
+		else if(Browser.contains("edge")){
+			driver=new EdgeDriver();		
+		}
+		wdu = new WebDriverUtility(driver); 
+	    dsp=new DashBoard(driver);
+	    lp=new LogIn(driver);
+		wdu.configMaximizedBrowser();
+		wdu.waitForElementsToLoad(30);
+		
+//		driver=new ChromeDriver();
+//		driver.manage().window().maximize();
+//		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+	}
+	
+	@BeforeMethod
+	public void configBeforeMethod() throws IOException {
+		
+//        String URL2=prop.getProperty()
+		Reporter.log("Executing Before Method",true);	
+		String URL=fiu.getPropertyKeyValue("url");
+		String validUserName=fiu.getPropertyKeyValue("username");
+		String validPassword= fiu.getPropertyKeyValue("password");
+		
+		
+		
+//		String URL=prop.getProperty("url");//returns string as argument 
+//		
+//		String Browser =prop.getProperty("browser");
+//		String validUserName =prop.getProperty("username");
+//		String validPassword= prop.getProperty("password");
+		
+		//login
+		//driver.get(URL);
+		wdu.enterUrl(URL);
+	    lp=new LogIn(driver);
+		lp.login(validUserName, validPassword);		
+
+	}
+
+	@AfterMethod
+	public void afterMethod() {	
+		    Reporter.log("--Logging Out--", true);
+		   
+		    dsp.logOutClick();
+//		    // Click profile icon
+//		    driver.findElement(By.xpath("//p[@class='oxd-userdropdown-name']")).click();
+//		    // Click logout
+//		    driver.findElement(By.xpath("//a[text()='Logout']")).click();
+//		
+	}
+
+	@AfterClass
+	public void AfterClass() {
+		//driver.quit();
+		Reporter.log("Executing AfterClass", true);
+		wdu.closingBrowserWindow();
+	}
+
+	@AfterTest
+	public void AfterTest() {
+		Reporter.log("Executing AfterTest", true);
+	}
+
+	@AfterSuite
+	public void AfterSuite() {
+		Reporter.log("Executing AfterSuite", true);
+	}
+
+}

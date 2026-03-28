@@ -1,0 +1,190 @@
+package com.orangehrm.seleniumuiframework.Recruitment;
+
+import java.time.Duration;
+
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.interactions.Actions;
+import org.testng.annotations.Test;
+
+import com.orangehrm.seleniumuiframeframework.object_repository.AddVacancyPage;
+import com.orangehrm.seleniumuiframeframework.object_repository.DashBoard;
+import com.orangehrm.seleniumuiframeframework.object_repository.RecruitmentPage;
+import com.orangehrm.seleniumuiframeframework.object_repository.VacanciesPage;
+import com.orangehrm.seleniumuiframework.generic_utility.ActionsHelper;
+import com.orangehrm.seleniumuiframework.generic_utility.BaseClass;
+
+public class CreateVacancyTest extends BaseClass {
+	
+	private Object avp;
+
+	@Test
+	public void addVacancy() {
+        
+		DashBoard dsp = new DashBoard(driver);
+		RecruitmentPage rp = new RecruitmentPage(driver);
+		VacanciesPage vp = new VacanciesPage(driver);
+		AddVacancyPage avp = new AddVacancyPage(driver);
+
+		ActionsHelper act= new ActionsHelper(driver);
+       // dashboard
+		dsp.clickRecruitmentLink();
+		// recruitment page
+		rp.clickVacancies();
+		//vacancy page
+		vp.clickAddBtn();
+		avp.setVacancyNameTextField("Automation Tester");
+
+        
+		act.navigateDownDropdown(avp.getJobTitle(), 2, 4);
+		avp.setDescriptionTextField("Automation testing job");
+
+		
+        act.scrollDownAutoSuggestion("Ra",avp.getHiringManagerTextField(),4,2);
+  		avp.setNumberOfPositionsTextField("5");
+		avp.clickSaveBtn();
+	}
+	
+}
+		
+		
+		
+		
+//package com.orangehrm.seleniumiframework.requirement;
+//
+//import java.io.IOException;
+//
+//import java.time.Duration;
+//import java.util.List;
+//
+//import org.openqa.selenium.By;
+//import org.openqa.selenium.Keys;
+//import org.openqa.selenium.WebDriver;
+//import org.openqa.selenium.WebElement;
+//import org.openqa.selenium.chrome.ChromeDriver;
+//import org.openqa.selenium.interactions.Actions;
+//import org.openqa.selenium.support.ui.WebDriverWait;
+//import org.testng.Reporter;
+//import org.testng.annotations.Test;
+//import org.testng.asserts.SoftAssert;
+//
+//import com.orangehrm.seleniumiframework.requirement.object_repository.ClickVacancy;
+//import com.orangehrm.seleniumiframework.requirement.object_repository.LoginPage;
+//import com.orangehrm.seleniumiframework.requirement.object_repository.addVacancy;
+//import com.orangehrm.seleniumiframework.requirement.object_repository.addValuesInVacancy;
+//import com.orangehrm.seleniumiframework.requirement.object_repository.dashboard;
+//import com.orangehrm.seleniumiframework.requirement.object_repository.recruitment;
+//import com.oranghrm.seleniumiframework.object_repository.AddEmployee;
+//import com.oranghrm.seleniumiframework.object_repository.Dashboard;
+//
+//import com.oranghrm.seleniumiframework.object_repository.PIMpage;
+//
+//import GenericUtility.ActionsHelper;
+//import GenericUtility.BaseClassTest3;
+//import GenericUtility.ExcelUtility;
+//
+//public class CreateVaccancyTest extends BaseClassTest3 {
+//	@Test
+//	public void addVacancy() throws IOException {
+//		    ActionsHelper ah=new ActionsHelper(d);
+////		    Actieons act=new Actions(d);
+//		    LoginPage lp=new LoginPage(d);
+//		    dashboard db=new dashboard(d);
+//		    recruitment r=new recruitment(d);
+//		    ClickVacancy cv=new ClickVacancy(d);
+//		    addVacancy av=new addVacancy(d);
+//		    addValuesInVacancy avv=new addValuesInVacancy(d);
+//		    ExcelUtility eu=new ExcelUtility();
+//		    String filepath="./src/test/resources/OrangeHrm_TestScriptData/OrangeHRM_Recrutiment_Vacancy_TestData/ExcelUtilityVacancy.xlsx";
+//		    eu.loadExcelFile(filepath, "Sheet1");
+//		    db.setRecruit();
+//		    r.setAdd();
+//		    cv.setVacancy();
+//		    av.addbtn();
+//		    avv.setName(eu.getDataFromSingleCell(1, 1));
+//		    ah.navigateDownDrop(avv.getJob(), 1, 10);
+//		    avv.setDescription(eu.getDataFromSingleCell(1, 2));
+//		    ah.scrollDownAutoSuggestion("t",avv.getManager(), 4, 1);
+//		    avv.setPositions(eu.getDataFromSingleCell(1, 3));
+//		    avv.ClickSave();
+////		    act.click(avv.getJob()).pause(3000).keyDown(Keys.DOWN).keyDown(Keys.DOWN).perform();
+////		    avv.setDescription("Hii");
+////		    act.sendKeys(avv.getManager(),"t").pause(Duration.ofSeconds(20)).keyDown(Keys.DOWN).keyDown(Keys.DOWN).keyDown(Keys.ENTER).perform();
+////		    avv.setPositions("15");
+////		    avv.setSave();
+////		    db.setLogoutdrop();
+//		    SoftAssert s=new SoftAssert();
+//			List<WebElement>  check=d.findElements(By.xpath("//div[@class='oxd-table-row oxd-table-row--with-border']"));
+//			for(WebElement c:check) {
+//				String name=c.getText();
+//				s.assertEquals(name,eu.getDataFromSingleCell(1, 1));
+//				if(name.equals(eu.getDataFromSingleCell(1, 1))) {
+//					Reporter.log("Test case:PASS");
+//				}
+//				else {
+//					Reporter.log("Test case:Fail");
+//				}
+//			}
+//			s.assertAll();
+//		    
+//		    
+//
+//		}
+//
+//		
+//	}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		//driver.get("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
+		//login
+//		driver.findElement(By.name("username")).sendKeys("Admin");
+//		driver.findElement(By.name("password")).sendKeys("admin123");
+//		driver.findElement(By.cssSelector("[type='submit']")).click();
+		//Dashboard
+//		driver.findElement(By.linkText("Recruitment")).click();
+//		//recruitment 
+//		driver.findElement(By.linkText("Vacancies")).click();
+//		//vacancies
+//		driver.findElement(By.xpath("//a[text()='Vacancies']")).click();
+//		//add
+//		driver.findElement(By.cssSelector("[class='oxd-button oxd-button--medium oxd-button--secondary']")).click();
+//		driver.findElement(By.xpath("//label[.='Vacancy Name']/../..//input")).sendKeys("Automation Tester");
+//		WebElement dropdown = driver.findElement(By.xpath("//label[.='Job Title']/../..//i"));
+
+//		Actions act = new Actions(driver);
+//		act.click(dropdown).pause(3000).keyDown(Keys.DOWN).keyDown(Keys.DOWN).keyDown(Keys.ENTER).perform();
+//
+//		// Description
+//		driver.findElement(By.cssSelector("[placeholder='Type description here']")).sendKeys("Automation Testing Vacancy");
+//
+//		// Hiring Manager
+////		WebElement hiringManagerTf = driver.findElement(By.xpath("//label[.='Hiring Manager']/../..//input"));
+////		act.sendKeys(hiringManagerTf,"t").pause(Duration.ofSeconds(4)).keyDown(Keys.DOWN).keyDown(Keys.ENTER);
+//		WebElement hiringManagerTf = driver.findElement(By.xpath("//label[.='Hiring Manager']/../..//input"));
+//
+//	    act.sendKeys(hiringManagerTf, "t")
+//	       .pause(Duration.ofSeconds(3))
+//	       .sendKeys(Keys.ARROW_DOWN)
+//	       .sendKeys(Keys.ENTER)
+//	       .perform();
+//
+//		// Number of Positions
+//		driver.findElement(By.xpath("//label[.='Number of Positions']/../..//input")).sendKeys("12");
+//
+//		// Save
+//		driver.findElement(By.cssSelector("[type='submit']")).click();
+	
+		
+//		driver.findElement(By.cssSelector("['placeholder=Type description here']")).sendKeys("");
+//		WebElement hiringManagerTf=driver.findElement(By.cssSelector("['placeholder=Type for hints...']")).sendKeys("");

@@ -1,0 +1,162 @@
+package com.orangehrm.seleniumuiframework.generic_utility;
+
+import java.time.Duration;
+import java.util.Set;
+
+import org.openqa.selenium.Dimension;
+import org.openqa.selenium.Point;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class WebDriverUtility {
+	WebDriver driver;
+	WebDriverWait wait; 
+	
+	 
+	//Manage
+	//maximize
+	public void configMaximizedBrowser() {
+		driver.manage().window().maximize();
+	}
+	//minimize
+	public void configMinimizedBrowser() {
+		driver.manage().window().maximize();
+	}
+	//full screen
+	public void configFullscreenBrowser() {
+		driver.manage().window().maximize();
+	}
+	//Get size
+	public Dimension fetchBrowserSize() {
+		Dimension dimension = driver.manage().window().getSize();
+		return dimension;
+	}
+	//Set size
+	public void configBrowserSize(int width, int height) {
+		driver.manage().window().setSize(new Dimension(width,height));
+	}
+	//Get position
+	public Point fetchBrowserCoordinates() {
+		Point point = driver.manage().window().getPosition();
+		return point;
+	}
+	//Set position
+	public void configBrowserCoordinates(int x, int y) {
+		driver.manage().window().setPosition(new Point(x,y));
+	}
+	//Navigate
+	//Navigate to
+	public void navigateToApplication(String fullUrl) {
+		driver.navigate().to(fullUrl);
+	}
+	//Forward
+	public void navigateForward() {
+		driver.navigate().forward();
+	}
+	//Backward
+	public void navigateBackward() {
+		driver.navigate().back();
+	}
+	//Refresh
+	public void refreshCurrentPage() {
+		driver.navigate().refresh();
+	}
+	//Get
+	public void enterUrl(String url) {
+		driver.get(url);
+	}
+	//Get Title
+	public String fetchApplicationTitle() {
+		String url = driver.getCurrentUrl();
+		return url;
+	}
+	//Get Current url
+		public String fetchApplicationUrl() {
+			String url = driver.getCurrentUrl();
+			return url;
+		}
+	//close
+	public void closingBrowserTab() {
+		driver.close();
+	}
+	//Quit
+	public void closingBrowserWindow() {
+		driver.quit();
+	}
+	//timeouts
+	public void waitForElementsToLoad(long timeInSeconds) {
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(timeInSeconds));
+	}
+	// Explicit wait
+	public void waitTillTheElementIsClickable(WebElement element, long maximumTimeToWait) {
+	    wait = new WebDriverWait(driver, Duration.ofSeconds(maximumTimeToWait));
+	    wait.until(ExpectedConditions.elementToBeClickable(element));
+	}
+
+	public void waitTillTheElementIsVisible(WebElement element, long maximumTimeToWait) {
+	    wait = new WebDriverWait(driver, Duration.ofSeconds(maximumTimeToWait));
+	    wait.until(ExpectedConditions.visibilityOf(element));
+	}
+	//popups
+	public void cliclOnAccept() {
+		driver.switchTo().alert().accept();
+	}
+	public void clickOnDismiss() {
+		driver.switchTo().alert().dismiss();
+	}
+	public void typeMessageInJavascriptPopup(String text) {
+		driver.switchTo().alert().sendKeys(text);
+	}
+	public String fetchJavacriptPopupMessage() {
+		String message = driver.switchTo().alert().getText();
+		return message;
+	}
+	
+	//child window switching 
+		public void windowSwitchingByTitle(String childApplicationTitle) {
+			String parentId=driver.getWindowHandle();
+			Set<String>allWindowId=driver.getWindowHandles();
+			allWindowId.remove(parentId);	
+			for(String childId : allWindowId) {
+				driver.switchTo().window(childId);
+				String title=driver.getTitle();
+				if(title.contains(childApplicationTitle))
+					break;		
+			}
+			
+		}
+		
+		public void windowSwitchingByUrl(String childApplicationUrl) {
+			String parentId=driver.getWindowHandle();
+			Set<String>allWindowId=driver.getWindowHandles();
+			allWindowId.remove(parentId);	
+			for(String childId : allWindowId) {
+				driver.switchTo().window(childId);
+				String title=driver.getCurrentUrl();
+				if(title.contains(childApplicationUrl))
+					break;		
+			}
+			
+		}
+		
+		//frame
+		public void switchToFrameByIndex(int indexNo) {
+			driver.switchTo().frame(indexNo);
+		}
+		public void switchToFrameIdorName(String idOrNameValue) {
+			driver.switchTo().frame(idOrNameValue);
+		}
+		public void switchToFrameByFrameElement(WebElement frameElement) {
+			driver.switchTo().frame(frameElement);
+		}
+		public void switchBacktheControlToPreviousFrame() {
+			driver.switchTo().parentFrame();
+		}
+		public void switchBacktheControlToMainPage() {
+			driver.switchTo().defaultContent();
+		}
+	
+	
+}

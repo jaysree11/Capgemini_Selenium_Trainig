@@ -1,0 +1,35 @@
+package WebDrivermethods;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class GetCurrentUrl {
+	public static void main(String[] args) throws InterruptedException {
+
+		WebDriver driver = new ChromeDriver();
+
+		driver.get("https://demowebshop.tricentis.com/");
+		Thread.sleep(2000);
+
+		//3.fetching the url of the current webpage
+		System.out.println(driver.getCurrentUrl());
+
+		// navigating to google
+		driver.get("https://www.google.com/");
+		System.out.println(driver.getCurrentUrl());
+		Thread.sleep(3000);
+		
+		 //4.fetching the source code of the page
+		System.out.println(driver.getPageSource());
+		
+		//5.if there are multi tabs then we use close() closing the drivercontrolled window
+		driver.close();
+		
+		//6.new cls for quit
+
+		
+	}
+}
+
+
+
